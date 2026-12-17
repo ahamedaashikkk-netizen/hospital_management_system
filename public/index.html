@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIOTCARE | Hospital Management</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath fill='white' d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="/vendor/chart.js"></script>
+</head>
+<body>
+
+<!-- Sign in -->
+<section id="login">
+  <div class="login-art">
+    <div class="brand"><span class="logo"></span><b>KIOT<i>CARE</i></b></div>
+    <h1>Run your hospital from one calm screen.</h1>
+    <p>Patients, doctors, billing and labs in one place, with live numbers you can trust.</p>
+    <div class="login-stats">
+      <div><b>13</b><span>connected modules</span></div>
+      <div><b>24/7</b><span>live reporting</span></div>
+      <div><b>1</b><span>secure sign in</span></div>
+    </div>
+  </div>
+  <div class="login-card">
+    <form id="loginForm" autocomplete="on">
+      <h2>Sign in to KIOTCARE</h2>
+      <p class="muted">Use your staff account to continue.</p>
+      <label class="fld"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required autocomplete="username"></label>
+      <label class="fld"><span>Password</span><input type="password" name="password" placeholder="Your password" required autocomplete="current-password"></label>
+      <div class="form-err" id="loginErr"></div>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <p class="hint">New here? <a href="#" class="swap" data-to="register">Create an account</a></p>
+    </form>
+    <form id="registerForm" autocomplete="off" hidden>
+      <h2>Create your account</h2>
+      <p class="muted">Fill in your details to get started.</p>
+      <label class="fld"><span>Full name</span><input type="text" name="name" placeholder="Your full name" required></label>
+      <label class="fld"><span>Email</span><input type="email" name="email" placeholder="you@example.com" required></label>
+      <label class="fld"><span>Password</span><input type="password" name="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password"></label>
+      <label class="fld"><span>Confirm password</span><input type="password" name="confirm" placeholder="Type the password again" minlength="8" required autocomplete="new-password"></label>
+      <div class="form-err" id="regErr"></div>
+      <button class="btn primary block" type="submit">Create account</button>
+      <p class="hint">Already have an account? <a href="#" class="swap" data-to="login">Sign in</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="brand"><span class="logo"></span><b>KIOT<i>CARE</i></b></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="status-dot"></div>
+      <div><b>All systems running</b><small>KIOTCARE Enterprise</small></div>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"></button>
+      <div class="crumb"><small>KIOTCARE</small><h1 id="pageTitle">Dashboard</h1></div>
+      <form class="search" id="globalSearch"><span id="searchIc"></span><input type="search" placeholder="Search patients by name or phone" aria-label="Search patients"></form>
+      <div class="top-actions">
+        <div class="dd" id="addDD"><button class="btn primary sm" id="addBtn"></button><div class="dd-menu" id="addMenu"></div></div>
+        <div class="dd" id="bellDD"><button class="icon-btn" id="bellBtn" aria-label="Notifications"><i class="pip" id="bellCount" hidden></i></button><div class="dd-menu wide" id="bellMenu"></div></div>
+        <div class="dd" id="userDD"><button class="user-btn" id="userBtn"></button><div class="dd-menu" id="userMenu"></div></div>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="modal" hidden></div>
+<div id="toasts"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
