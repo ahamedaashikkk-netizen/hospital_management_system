@@ -1,6 +1,6 @@
 # KIOTCARE Hospital Management System
 
-Node.js, Express, MySQL, plain HTML/CSS/JS. No PHP.
+Node.js, Express, MySQL, plain HTML/CSS/JS.
 
 ## Setup (5 short steps)
 
